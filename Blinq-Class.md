@@ -6,9 +6,9 @@ The core class for performing collection manipulation in Blinq.
 
 * [my()](#my)
 * [leftJoin(objMap, alias)](#leftjoin)
-* toList()
-* toStringSet(fieldName)
-* toIdSet()
+* [toList()](#tolist)
+* [toStringSet(fieldName)](#tostringset)
+* [toIdSet()](#toidset)
 * toIdSetOn(fieldName)
 * toStringMapOn(fieldName)
 * toStringMapListOn(fieldName)
@@ -41,4 +41,41 @@ trigger ContactTrigger on Contact(after update) {
     .toList();
 }
 ```
+
+### toList()<a name="tolist"></a>
+Returns the collection as a list. All filters are applied. If `any()` or `all()` is not specified, then `any()` is applied.
+#### signature
+`global List<SObject> toList()`
+
+### toStringSet(fieldName)<a name="tostringset"></a>
+Returns a set of strings from the collection on the field specified in `fieldName`. All filters are applied. If `any()` or `all()` is not specified, then `any()` is applied.
+#### signature
+`global Set<String> toStringSet(String fieldName)`
+#### example
+```apex
+// Return a distinct set of account names
+List<Account> accounts = [select Name from Account limit 100];
+Set<String> accountNames = Blinq.my(accounts).toStringSet('Name');
+```
+
+### toIdSet()<a name="toidset"></a>
+Returns a set of ids from the collection using the `Id` field. All filters are applied. If `any()` or `all()` is not specified, then `any()` is applied.
+#### signature
+`global Set<Id> toIdSet()`
+#### example
+```apex
+// Return a distinct set of contact ids
+List<Contact> contacts = [select Id from Contact limit 100];
+Set<Id> contactIds = Blinq.my(contacts).toIdSet();
+```
+
+### toIdSetOn(fieldName)<a name="toidseton"></a>
+Returns a set of ids from the collection on the field specified in `fieldName`. All filters are applied. If `any()` or `all()` is not specified, then `any()` is applied.
+#### signature
+`global Set<Id> toIdSetOn(String fieldName)`
+### example
+```apex
+// Return a distinct set of account ids for a list of contacts
+List<Contact> contacts = [select AccountId from Contact limit 100];
+Set<Id> accountIds = Blinq.my(contacts).toIdSetOn('AccountId');
 
