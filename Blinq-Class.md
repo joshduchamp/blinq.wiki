@@ -10,7 +10,7 @@ The core class for performing collection manipulation in Blinq.
 * [toStringSet(fieldName)](#tostringset)
 * [toIdSet()](#toidset)
 * [toIdSetOn(fieldName)](#toidseton)
-* toStringMapOn(fieldName)
+* [toStringMapOn(fieldName)](#tostringmapon)
 * toStringMapListOn(fieldName)
 * toIdMap()
 * toIdMapOn(fieldName)
@@ -43,12 +43,12 @@ trigger ContactTrigger on Contact(after update) {
 ```
 
 ### toList()<a name="tolist"></a>
-Returns the collection as a list. All filters are applied. If `any()` or `all()` is not specified, then `any()` is applied.
+Returns the collection as a list.
 #### signature
 `global List<SObject> toList()`
 
 ### toStringSet(fieldName)<a name="tostringset"></a>
-Returns a set of strings from the collection on the field specified in `fieldName`. All filters are applied. If `any()` or `all()` is not specified, then `any()` is applied.
+Returns a set of strings from the collection on the field specified in `fieldName`.
 #### signature
 `global Set<String> toStringSet(String fieldName)`
 #### example
@@ -59,7 +59,7 @@ Set<String> accountNames = Blinq.my(accounts).toStringSet('Name');
 ```
 
 ### toIdSet()<a name="toidset"></a>
-Returns a set of ids from the collection using the `Id` field. All filters are applied. If `any()` or `all()` is not specified, then `any()` is applied.
+Returns a set of ids from the collection using the `Id` field.
 #### signature
 `global Set<Id> toIdSet()`
 #### example
@@ -70,12 +70,22 @@ Set<Id> contactIds = Blinq.my(contacts).toIdSet();
 ```
 
 ### toIdSetOn(fieldName)<a name="toidseton"></a>
-Returns a set of ids from the collection on the field specified in `fieldName`. All filters are applied. If `any()` or `all()` is not specified, then `any()` is applied.
+Returns a set of ids from the collection on the field specified in `fieldName`.
 #### signature
 `global Set<Id> toIdSetOn(String fieldName)`
-### example
+#### example
 ```apex
 // Return a distinct set of account ids for a list of contacts
 List<Contact> contacts = [select AccountId from Contact limit 100];
 Set<Id> accountIds = Blinq.my(contacts).toIdSetOn('AccountId');
 
+### toStringMapOn(fieldName)<a name="tostringmapon"></a>
+Returns a map from the collection with values from `fieldName` as the key.
+#### signature
+`global Map<String, SObject> toStringMapOn(String fieldName)`
+#### example
+```apex
+// Return a map of contacts by an external id
+List<Contact> contacts = [select External_Id__c from Contact limit 100];
+Map<String, SObject> contactMap = Blinq.my(contacts).toStringMapOn('External_Id__c');
+```
