@@ -78,6 +78,7 @@ Returns a set of ids from the collection on the field specified in `fieldName`.
 // Return a distinct set of account ids for a list of contacts
 List<Contact> contacts = [select AccountId from Contact limit 100];
 Set<Id> accountIds = Blinq.my(contacts).toIdSetOn('AccountId');
+```
 
 ### toStringMapOn(fieldName)<a name="tostringmapon"></a>
 Returns a map from the collection with values from `fieldName` as the key.
