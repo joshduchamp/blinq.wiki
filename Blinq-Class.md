@@ -9,7 +9,7 @@ The core class for performing collection manipulation in Blinq.
 * [toList()](#tolist)
 * [toStringSet(fieldName)](#tostringset)
 * [toIdSet()](#toidset)
-* toIdSetOn(fieldName)
+* [toIdSetOn(fieldName)](#toidseton)
 * toStringMapOn(fieldName)
 * toStringMapListOn(fieldName)
 * toIdMap()
