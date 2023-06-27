@@ -16,7 +16,7 @@ The core class for performing collection manipulation in Blinq.
 * [toIdMapOn(fieldName)](#toidmapon)
 * [toIdMapListOn(fieldName)](#toidmapliston)
 * [filterOn(fieldName)](#filteron)
-* [any())(#any)
+* [any()](#any)
 * [all()](#all)
 
 ### my(collection)<a name="my"></a>
