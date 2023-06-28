@@ -7,7 +7,7 @@ The core class for performing collection manipulation in Blinq.
 * [my()](#my)
 * [leftJoin(objMap, alias)](#leftjoin)
 * [toList()](#tolist)
-* [toStringSet(fieldName)](#tostringset)
+* [toStringSetOn(fieldName)](#tostringseton)
 * [toIdSet()](#toidset)
 * [toIdSetOn(fieldName)](#toidseton)
 * [toStringMapOn(fieldName)](#tostringmapon)
@@ -47,15 +47,15 @@ Returns the collection as a list.
 #### signature
 `global List<SObject> toList()`
 
-### toStringSet(fieldName)<a name="tostringset"></a>
+### toStringSetOn(fieldName)<a name="tostringseton"></a>
 Returns a set of strings from the collection on the field specified in `fieldName`.
 #### signature
-`global Set<String> toStringSet(String fieldName)`
+`global Set<String> toStringSetOn(String fieldName)`
 #### example
 ```apex
 // Return a distinct set of account names
-List<Account> accounts = [select Name from Account limit 100];
-Set<String> accountNames = Blinq.my(accounts).toStringSet('Name');
+List<Contact> contacts = [select Account.Name from Contact limit 100];
+Set<String> accountNames = Blinq.my(contacts).toStringSetOn('Account.Name');
 ```
 
 ### toIdSet()<a name="toidset"></a>
